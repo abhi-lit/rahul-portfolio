@@ -16,7 +16,7 @@ export default function Header() {
   <symbol id="envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></g></symbol>
 </svg>
 <header className="mast" id="top">
-  <a className="brand" href="#top" aria-label="Rahul Creative's , home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Rahul Creative's </span></a>
+  <a className="brand" href="#top" aria-label="Rahul Creative's, home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Rahul Creative's</span></a>
   <nav className="desktop-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#films">Films</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
   <div className="mast-actions"><a className="pill watch" href="#films"><svg aria-hidden="true"><use href="#play"/></svg>Film queue</a><button className="circle menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><svg><use href="#menuicon"/></svg></button></div>
   <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation" hidden><a href="#work">Work</a><a href="#films">Films</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
@@ -25,7 +25,7 @@ export default function Header() {
   <div className="hero-art" aria-hidden="true"></div>
   <div className="page-header-bg" aria-hidden="true"></div>
   <div className="hero-content">
-    <div className="hero-wordmark" aria-label="Rahul Creative's "><span aria-hidden="true">Rahul<br/>Creative's.</span><svg aria-hidden="true"><use href="#mark"/></svg></div>
+    <div className="hero-wordmark" aria-label="Rahul Creative's"><span aria-hidden="true" className="hero-name"><span className="hero-line"><span>Rahul</span></span><span className="hero-line"><span>Creative’s</span></span></span><svg aria-hidden="true"><use href="#mark"/></svg></div>
     <p className="tagline">Ideas. Production. Motion on repeat.</p>
     <h1 className="glass-title" id="hero-title">Portfolio<span className="dash">–</span>2026</h1>
   </div>

@@ -23,6 +23,8 @@ function setMenu(open) {
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   icon(menuButton, open ? "cross" : "menuicon");
+  if(open && window.gsap && !motionPreference.matches){gsap.fromTo(menu,{opacity:0,y:-8},{opacity:1,y:0,duration:.25,overwrite:true,clearProps:"opacity,transform"});gsap.fromTo(menu.querySelectorAll("a"),{opacity:0,y:-6},{opacity:1,y:0,stagger:.045,duration:.25,overwrite:true,clearProps:"opacity,transform"});}
+
 }
 menuButton.addEventListener("click", () => setMenu(menu.hidden));
 menu.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
@@ -30,7 +32,7 @@ document.addEventListener("click", event => { if (!menu.hidden && !event.target.
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !menu.hidden) { setMenu(false); menuButton.focus(); }
 });
-window.matchMedia("(min-width:621px)").addEventListener("change", () => setMenu(false));
+window.matchMedia("(min-width:901px)").addEventListener("change", () => setMenu(false));
 
 const loop = $("#loop-toggle");
 const hero = $(".hero");
@@ -178,7 +180,7 @@ if (window.gsap && window.ScrollTrigger) {
   }, context => {
     if (!context.conditions.motion) return;
     const compact = context.conditions.compact;
-    $$(".reveal:not(.key-spread):not(.triptych):not(.process-grid)").forEach(section => {
+    $$(".reveal:not(.key-spread):not(.triptych):not(.process-grid):not(.studio-intro):not(.contact .wrap)").forEach(section => {
       gsap.from(section, { y: 24, opacity: .3, duration: .62, ease: "power2.out", clearProps: "transform,opacity",
         scrollTrigger: {trigger:section, start:"top 97%", once:true} });
     });
@@ -252,7 +254,16 @@ if (window.gsap && window.ScrollTrigger) {
     $$(".motion-card, .project-card").forEach(card => {
       gsap.from(card, {y: 28, opacity: .25, duration: .8, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: {trigger: card, start: "top 94%", once: true}});
     });
-    gsap.from(".hero .glass-title", {y: 18, opacity: 0, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity"});
+    const compact = matchMedia("(max-width:900px), (pointer:coarse)").matches;
+    const tl=gsap.timeline({defaults:{ease:"power3.out",clearProps:"transform,opacity"}});
+    tl.from(".mast .brand, .desktop-nav a, .mast-actions",{y:-12,opacity:0,stagger:.07,duration:.5})
+      .from(".hero-line > span",{yPercent:105,opacity:0,stagger:.15,duration:compact?.65:1},"<.12")
+      .from(".hero-wordmark svg",{scale:.7,rotation:-14,opacity:0,duration:.65},"<.2")
+      .from(".tagline, .glass-title, .hero-foot",{y:18,opacity:0,duration:.65,stagger:.13},"<.2");
+    $$(".section-heading h2, .section-heading .eyebrow, .studio-copy h2, .studio-copy h3, .studio-copy p, .skills-heading > *, .skill-card, .contact h2, .contact-body > div, .foot").forEach(el=>{
+      gsap.from(el,{y:compact?12:28,opacity:.25,duration:compact?.5:.85,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 96%",once:true}});
+    });
+    $$(".skill-card").forEach(card=>{if(compact)return; const enter=()=>gsap.to(card,{y:-6,duration:.25,overwrite:"auto"});const leave=()=>gsap.to(card,{y:0,duration:.3,overwrite:"auto"});card.addEventListener("pointerenter",enter);card.addEventListener("pointerleave",leave);});
   });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
