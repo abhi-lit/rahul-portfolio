@@ -20,6 +20,15 @@ function node(tag, className, text) {
   if (text !== undefined) element.textContent = text;
   return element;
 }
+function svgIcon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#" + name);
+  svg.append(use);
+  return svg;
+}
 
 const menu = $("#mobile-nav");
 const menuButton = $(".menu-toggle");
@@ -87,10 +96,10 @@ const contactDialog = $("#contact-dialog");
 contactDialog.querySelector(".dismiss").onclick = () => contactDialog.close();
 contactDialog.onclick = event => { if (event.target === contactDialog) contactDialog.close(); };
 const contactTypes = {
-  email: { label: "Email", type: "email", example: "Studio email", prefix: "mailto:" },
-  instagram: { label: "Instagram", type: "url", example: "https://www.instagram.com/studio", host: "instagram.com" },
-  linkedin: { label: "LinkedIn", type: "url", example: "https://www.linkedin.com/company/studio", host: "linkedin.com" },
-  behance: { label: "Behance", type: "url", example: "https://www.behance.net/studio", host: "behance.net" }
+  email: { label: "Email", type: "email", example: "Studio email", prefix: "mailto:", icon: "envelope" },
+  instagram: { label: "Instagram", type: "url", example: "https://www.instagram.com/studio", host: "instagram.com", icon: "instagram" },
+  linkedin: { label: "LinkedIn", type: "url", example: "https://www.linkedin.com/company/studio", host: "linkedin.com", icon: "linkedin" },
+  behance: { label: "Behance", type: "url", example: "https://www.behance.net/studio", host: "behance.net", icon: "behance" }
 };
 function validContact(key, raw) {
   if (!raw || typeof raw !== "string") return "";
@@ -138,15 +147,17 @@ function renderContacts() {
   const links = Object.entries(contactTypes).map(([key,item]) => {
     const value = getContact(key);
     if (!value) {
-      const button = node("button", "pill", item.label);
+      const button = node("button", "pill");
       button.id = "contact-" + key;
-      const plus = node("span", "add", "+"); plus.setAttribute("aria-hidden","true"); button.append(plus);
+      const plus = node("span", "add", "+"); plus.setAttribute("aria-hidden","true");
+      button.append(svgIcon(item.icon), document.createTextNode(item.label), plus);
       button.setAttribute("aria-label", "Add public studio " + item.label + " contact");
       button.addEventListener("click", () => openContactSetup(key));
       return button;
     }
-    const link = node("a", "pill", item.prefix ? value : item.label);
+    const link = node("a", "pill");
     link.id = "contact-" + key;
+    link.append(svgIcon(item.icon), document.createTextNode(item.prefix ? value : item.label));
     link.href = item.prefix ? item.prefix + value : value;
     if (item.host) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
     return link;
