@@ -14,6 +14,9 @@ export default function Header() {
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></symbol>
   <symbol id="menuicon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" strokeWidth="1.5"/></symbol>
   <symbol id="envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"/></g><circle cx="8" cy="8" r="1" fill="currentColor"/></symbol>
+  <symbol id="behance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7.5h4.2a2.1 2.1 0 0 1 0 4.2H4zm0 4.2h4.6a2.3 2.3 0 0 1 0 4.6H4zM14.8 8.5h4M19.5 14a2.75 2.75 0 1 0-.7 1.85M14 14h5.5"/></g></symbol>
 </svg>
 <header className="mast" id="top">
   <a className="brand" href="#top" aria-label="Rahul Creative's, home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Rahul Creative's</span></a>

@@ -13,6 +13,7 @@ export default function FilmCard({ id, title, note }) {
   function stop() {
     active.current = false;
     mutedByPolicy.current = false;
+    setPlaying(false);
     const v = video.current;
     if (!v) return;
     v.pause();
