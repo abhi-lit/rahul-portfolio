@@ -108,9 +108,17 @@ export default function FilmCard({ id, title, note }) {
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("click", unlockAudio);
     window.addEventListener("keydown", unlockAudio);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) stop();
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const v = video.current;
+        if (entry.isIntersecting) {
+          if (v && v.preload === "none") v.preload = "metadata";
+        } else {
+          stop();
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
     if (video.current) observer.observe(video.current);
     return () => {
       observer.disconnect();
@@ -141,7 +149,7 @@ export default function FilmCard({ id, title, note }) {
             ref={video}
             playsInline
             loop
-            preload="metadata"
+            preload="none"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onVolumeChange={() => {

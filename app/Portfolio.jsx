@@ -149,7 +149,7 @@ export default function Portfolio() {
       </div></div>
       <div className="project-grid">{visible.map(([id,title,kind,alt],i)=>
         <button key={id} className="project-card" data-art={id} onClick={()=>{setSelected(i);dialog.current.showModal()}}>
-          <span className={"card-media "+(kind==="Architecture"?"":"art-print")}><img loading="lazy" alt={alt} src={image(id)} srcSet={`/assets/images/cards/${id}-480.webp 480w, /assets/images/cards/${id}-800.webp 800w`} sizes="(max-width:620px) 90vw, 45vw"/></span>
+          <span className={"card-media "+(kind==="Architecture"?"":"art-print")}><img loading="lazy" decoding="async" width={800} height={450} alt={alt} src={image(id)} srcSet={`/assets/images/cards/${id}-480.webp 480w, /assets/images/cards/${id}-800.webp 800w`} sizes="(max-width:620px) 90vw, 45vw"/></span>
           <span className="card-caption"><strong>{title}</strong><small>{kind}</small></span>
         </button>)}</div>
       <dialog ref={dialog} className="project-dialog" aria-labelledby="detail-title" onClose={()=>setSelected(null)} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}} onKeyDown={e=>{if(e.key==="ArrowRight")navigate(1);if(e.key==="ArrowLeft")navigate(-1)}}>
