@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180">
+  <defs>
+    <linearGradient id="facade" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#30223e"/><stop offset="1" stop-color="#0c0912"/>
+    </linearGradient>
+    <pattern id="glass" width="13" height="11" patternUnits="userSpaceOnUse">
+      <path d="M2 3h3m4 0h1" stroke="#9875ae" opacity=".46"/>
+    </pattern>
+  </defs>
+  <!-- The first and last roof on each plane meet at the same height. -->
+  <path fill="#291d39" d="M0 116h31v-16h17v-9h19v30h17V87h18v-8h7v8h9v29h23V95h20V76h20v-9h8v9h9v41h12V94h38v14h22V80h17v-9h10v9h8v27h31V91h18v20h39V81h19V58h12v-7h4v7h10v52h28V92h24v22h34V84h26v18h23V74h17v-9h9v9h8v38h27V90h16v14h25V68h21v-9h8v9h12v34h18V81h21v29h30V90h24v22h27V78h24V65h15v39h25V88h25v28H960v64H0Z"/>
+  <path fill="url(#facade)" d="M0 132h40v-15h21v-9h7v9h20v23h17V91h10V76h7V65h5v11h7v15h10v42h20v-23h38v20h18V64l23-17 23 17v62h19v-19h13v-8h12v8h9v23h25v-14h27v25h24v-9h27v-27h8V77h20v-8h12v8h10v54h19v-15h26v19h23V92h11V81h20v11h7v37h20V44h10V31h12v13h9v84h22v-26h33v29h16v-15h36v21h18v-32h13V86h9v-7h8v7h11v19h9v29h20v-18h35v18h16v-22h9V96h21v16h9v18h23v2H960v48H0Z"/>
+  <g fill="url(#glass)">
+    <path d="M110 96h29v35h-29zM225 69h37v57h-37zM430 83h34v44h-34zM541 97h29v31h-29zM600 51h25v75h-25zM754 109h30v24h-30z"/>
+  </g>
+  <g fill="none" stroke="#9977b9" stroke-width="1.35" opacity=".82" stroke-linecap="round">
+    <path d="M105 92h10V77h7M220 65l23-17 23 17m-23-17v77M430 78h20v-8h12M596 45h10V32h12M606 31V18M849 97h21"/>
+    <path d="M294 145h104m-93-2 17-15 22 15 24-15 19 15m-65-20v24m46-24v24"/>
+  </g>
+  <g fill="#ffc08a" opacity=".88">
+    <path d="M115 101h4v2h-4zM129 118h3v2h-3zM229 79h4v2h-4zM250 95h4v2h-4zM435 94h4v2h-4zM451 103h3v2h-3zM601 59h3v2h-3zM616 82h3v2h-3zM763 113h4v2h-4zM857 117h3v2h-3z"/>
+    <circle cx="606" cy="17" r="1.35"/>
+  </g>
+  <path fill="#0b0911" d="M0 153h34v-8h33v7h30v-13h16v-4h16v4h23v13h41v-10h30v11h31v-17h18v-5h18v5h12v18h88v-7h28v5h48v-13h29v12h24v-6h40v8h56v-19h11v-4h23v4h12v19h26v-9h36v10h50v-16h31v16h34v-10h28v10h41v-13h26v12h32v-5h23v5h21v27H0Z"/>
+  <path fill="#08070c" d="M0 163h960v17H0z"/>
+</svg>
