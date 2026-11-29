@@ -2,7 +2,12 @@
 
 // Fill these with the studio's public business details before a public launch.
 // Values entered through the page are local previews on the current browser.
-const STUDIO_CONTACT = { email: "", phone: "", instagram: "", linkedin: "", behance: "" };
+const STUDIO_CONTACT = {
+  email: "rahul0116vishwakarma@gmail.com",
+  instagram: "https://www.instagram.com/sh.ree_0009?cnvx=MTNzaDl6M2NiNDk2dQ==",
+  linkedin: "https://www.linkedin.com/in/rahul-vishwakarma-756606288?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  behance: ""
+};
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
@@ -83,7 +88,6 @@ contactDialog.querySelector(".dismiss").onclick = () => contactDialog.close();
 contactDialog.onclick = event => { if (event.target === contactDialog) contactDialog.close(); };
 const contactTypes = {
   email: { label: "Email", type: "email", example: "Studio email", prefix: "mailto:" },
-  phone: { label: "Phone", type: "tel", example: "Public business number with country code", prefix: "tel:" },
   instagram: { label: "Instagram", type: "url", example: "https://www.instagram.com/studio", host: "instagram.com" },
   linkedin: { label: "LinkedIn", type: "url", example: "https://www.linkedin.com/company/studio", host: "linkedin.com" },
   behance: { label: "Behance", type: "url", example: "https://www.behance.net/studio", host: "behance.net" }
@@ -92,7 +96,6 @@ function validContact(key, raw) {
   if (!raw || typeof raw !== "string") return "";
   const value = raw.trim();
   if (key === "email") return /^[^\s@?&#:]+@[^\s@?&#:]+\.[^\s@?&#:]+$/.test(value) ? value : "";
-  if (key === "phone") return /^\+?[\d ()-]{7,24}$/.test(value) && value.replace(/\D/g,"").length >= 7 ? value : "";
   try {
     const url = new URL(value);
     return url.protocol === "https:" && (url.hostname === contactTypes[key].host || url.hostname.endsWith("." + contactTypes[key].host)) && url.pathname.split("/").some(Boolean) && !url.username && !url.password ? url.href : "";
@@ -110,7 +113,7 @@ function prepareForm(title) {
 }
 function openContactSetup(key) {
   const item = contactTypes[key];
-  const content = prepareForm("Add studio " + (key === "phone" ? "phone" : item.label));
+  const content = prepareForm("Add studio " + item.label);
   const note = node("p", "", "Use a public studio contact. This preview saves it in this browser. Set the same value in public/studio.js to publish it for everyone.");
   const form = node("form");
   const label = node("label", "", item.example);
@@ -144,7 +147,7 @@ function renderContacts() {
     }
     const link = node("a", "pill", item.prefix ? value : item.label);
     link.id = "contact-" + key;
-    link.href = item.prefix ? item.prefix + (key === "phone" ? value.replace(/[^\d+]/g,"") : value) : value;
+    link.href = item.prefix ? item.prefix + value : value;
     if (item.host) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
     return link;
   });
