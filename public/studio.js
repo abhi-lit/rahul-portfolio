@@ -34,6 +34,13 @@ document.addEventListener("keydown", event => {
 });
 window.matchMedia("(min-width:901px)").addEventListener("change", () => setMenu(false));
 
+const mast = $(".mast");
+if (mast) {
+  const syncMast = () => mast.classList.toggle("is-scrolled", window.scrollY > 12);
+  syncMast();
+  window.addEventListener("scroll", syncMast, { passive: true });
+}
+
 const loop = $("#loop-toggle");
 const hero = $(".hero");
 const phoneWidth = window.matchMedia("(max-width:620px)");
@@ -174,34 +181,42 @@ $(".brief-open").addEventListener("click", () => {
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const effects = gsap.matchMedia();
-  effects.add({
-    motion: "(prefers-reduced-motion: no-preference)",
-    compact: "(max-width:620px), (pointer:coarse)"
-  }, context => {
-    if (!context.conditions.motion) return;
-    const compact = context.conditions.compact;
-    $$(".reveal:not(.key-spread):not(.triptych):not(.process-grid):not(.studio-intro):not(.contact .wrap)").forEach(section => {
-      gsap.from(section, { y: 24, opacity: .3, duration: .62, ease: "power2.out", clearProps: "transform,opacity",
-        scrollTrigger: {trigger:section, start:"top 97%", once:true} });
-    });
+  effects.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.fromTo(".scroll-progress", {scaleX: 0}, {
       scaleX: 1, ease: "none", scrollTrigger: {start: 0, end: "max", scrub: true}
     });
-    $$(".key-spread, .triptych, .process-grid").forEach(spread => {
-      const frames = spread.querySelectorAll("figure");
-      if (compact) {
-        gsap.from(frames, {
-          y: 14, opacity: .65, duration: .36, stagger: .07, clearProps: "transform,opacity",
-          scrollTrigger: {trigger: spread, start: "top 94%", once: true}
-        });
-        return;
-      }
-      gsap.fromTo(frames, {
-        y: 30, clipPath: "inset(0% 0% 15% 0%)"
-      }, {
-        y: 0, clipPath: "inset(0% 0% 0% 0%)", stagger: .16, ease: "power1.out",
-        scrollTrigger: {trigger: spread, start: "top 96%", end: "top 52%", scrub: .35}
-      });
+
+    const compact = matchMedia("(max-width:900px), (pointer:coarse)").matches;
+    const tl = gsap.timeline({defaults:{ease:"power2.out",clearProps:"transform,opacity"}});
+    tl.from(".mast .brand, .desktop-nav a, .mast-actions",{y:-10,opacity:0,stagger:.09,duration:.7})
+      .from(".hero-line > span",{yPercent:105,opacity:0,stagger:.24,duration:compact?1.05:1.45,ease:"power2.out"},"<.18")
+      .from(".hero-wordmark svg",{scale:.72,rotation:-12,opacity:0,duration:compact?.85:1.1},"<.28")
+      .from(".tagline, .glass-title, .hero-foot",{y:20,opacity:0,duration:compact?.9:1.15,stagger:.22,ease:"power2.out"},"<.32");
+
+    ScrollTrigger.batch(".motion-card, .project-card", {
+      start: "top 94%",
+      once: true,
+      onEnter: batch => gsap.from(batch, {
+        y: compact ? 16 : 26,
+        opacity: 0,
+        duration: compact ? .5 : .72,
+        stagger: .08,
+        ease: "power2.out",
+        clearProps: "transform,opacity"
+      })
+    });
+
+    ScrollTrigger.batch(".section-heading h2, .section-heading .eyebrow, .studio-copy h2, .studio-copy h3, .studio-copy p, .skills-heading > *, .skill-card, .contact h2, .contact-body > div, .foot", {
+      start: "top 96%",
+      once: true,
+      onEnter: batch => gsap.from(batch, {
+        y: compact ? 12 : 24,
+        opacity: 0,
+        duration: compact ? .5 : .75,
+        stagger: .06,
+        ease: "power2.out",
+        clearProps: "transform,opacity"
+      })
     });
   });
   effects.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
@@ -214,7 +229,7 @@ if (window.gsap && window.ScrollTrigger) {
     // The warm spot follows closely. The broad violet light lingers behind it.
     document.body.append(trail);
     const followers = [violet, ember].map((light, index) => {
-      const options = {duration: index === 0 ? .42 : .12, ease: "power3.out"};
+      const options = {duration: index === 0 ? .42 : .12, ease: "power3.out", force3D: true};
       return {x: gsap.quickTo(light, "x", options), y: gsap.quickTo(light, "y", options)};
     });
     let lastPointer = null;
@@ -239,31 +254,14 @@ if (window.gsap && window.ScrollTrigger) {
     }
     window.addEventListener("pointermove", followPointer, {passive: true});
     document.documentElement.addEventListener("pointerleave", hideTrail);
-    window.addEventListener("scroll", positionTrail, {passive: true});
     window.addEventListener("blur", hideTrail);
     return () => {
       hideTrail();
       window.removeEventListener("pointermove", followPointer);
       document.documentElement.removeEventListener("pointerleave", hideTrail);
-      window.removeEventListener("scroll", positionTrail);
       window.removeEventListener("blur", hideTrail);
       trail.remove();
     };
-  });
-  effects.add("(prefers-reduced-motion: no-preference)", () => {
-    $$(".motion-card, .project-card").forEach(card => {
-      gsap.from(card, {y: 28, opacity: .25, duration: .8, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: {trigger: card, start: "top 94%", once: true}});
-    });
-    const compact = matchMedia("(max-width:900px), (pointer:coarse)").matches;
-    const tl=gsap.timeline({defaults:{ease:"power3.out",clearProps:"transform,opacity"}});
-    tl.from(".mast .brand, .desktop-nav a, .mast-actions",{y:-12,opacity:0,stagger:.07,duration:.5})
-      .from(".hero-line > span",{yPercent:105,opacity:0,stagger:.15,duration:compact?.65:1},"<.12")
-      .from(".hero-wordmark svg",{scale:.7,rotation:-14,opacity:0,duration:.65},"<.2")
-      .from(".tagline, .glass-title, .hero-foot",{y:18,opacity:0,duration:.65,stagger:.13},"<.2");
-    $$(".section-heading h2, .section-heading .eyebrow, .studio-copy h2, .studio-copy h3, .studio-copy p, .skills-heading > *, .skill-card, .contact h2, .contact-body > div, .foot").forEach(el=>{
-      gsap.from(el,{y:compact?12:28,opacity:.25,duration:compact?.5:.85,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 96%",once:true}});
-    });
-    $$(".skill-card").forEach(card=>{if(compact)return; const enter=()=>gsap.to(card,{y:-6,duration:.25,overwrite:"auto"});const leave=()=>gsap.to(card,{y:0,duration:.3,overwrite:"auto"});card.addEventListener("pointerenter",enter);card.addEventListener("pointerleave",leave);});
   });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
